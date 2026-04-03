@@ -1,0 +1,43 @@
+{
+  "customer": {
+    "CustomerID": "TOMSP",
+    "CompanyName": "Toms Spezialitäten"
+  },
+  "Employee": {
+    "EmployeeID": 6,
+    "LastName": "Suyama",
+    "FirstName": "Michael",
+    "Title": "Sales Representative"
+  },
+  "OrderDate": "1996-07-05",
+  "RequiredDate": "1996-08-16",
+  "ShippedDate": "1996-07-10",
+  "Freight": "11.61",
+  "Shipper": {
+    "ShipperID": 1,
+    "CompanyName": "Speedy Express",
+    "Phone": "(503) 555-9831"
+  },
+  "ShipName": "Toms Spezialitäten",
+  "ShipAddress": "Luisenstr. 48",
+  "ShipCity": "Münster",
+  "ShipRegion": "NULL",
+  "ShipPostalCode": "44087",
+  "ShipCountry": "Germany",
+  "products": [
+    {
+      "ProductID": 14,
+      "ProductName": "Tofu",
+      "UnitPrice": 23.25,
+      "Quantity": 9,
+      "Discount": 0
+    },
+    {
+      "ProductID": 51,
+      "ProductName": "Manjimup Dried Apples",
+      "UnitPrice": 53.00,
+      "Quantity": 40,
+      "Discount": 0
+    }
+  ]
+}

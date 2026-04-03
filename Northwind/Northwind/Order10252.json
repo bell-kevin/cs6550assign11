@@ -1,0 +1,50 @@
+{
+  "customer": {
+    "CustomerID": "SUPRD",
+    "CompanyName": "Suprêmes délices"
+  },
+  "Employee": {
+    "EmployeeID": 4,
+    "LastName": "Peacock",
+    "FirstName": "Margaret",
+    "Title": "Senior Sales Representative"
+  },
+  "OrderDate": "1996-07-09",
+  "RequiredDate": "1996-08-06",
+  "ShippedDate": "1996-07-11",
+  "Freight": "51.30",
+  "Shipper": {
+    "ShipperID": 2,
+    "CompanyName": "United Package",
+    "Phone": "(503) 555-3199"
+  },
+  "ShipName": "Suprêmes délices",
+  "ShipAddress": "Boulevard Tirou, 255",
+  "ShipCity": "Charleroi",
+  "ShipRegion": "NULL",
+  "ShipPostalCode": "B-6000",
+  "ShipCountry": "Belgium",
+  "products": [
+    {
+      "ProductID": 20,
+      "ProductName": "Sir Rodney's Marmalade",
+      "UnitPrice": 81.00,
+      "Quantity": 40,
+      "Discount": 0.05
+    },
+    {
+      "ProductID": 33,
+      "ProductName": "Geitost",
+      "UnitPrice": 2.50,
+      "Quantity": 25,
+      "Discount": 0.05
+    },
+    {
+      "ProductID": 60,
+      "ProductName": "Camembert Pierrot",
+      "UnitPrice": 34.00,
+      "Quantity": 40,
+      "Discount": 0
+    }
+  ]
+}

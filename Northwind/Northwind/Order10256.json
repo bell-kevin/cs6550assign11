@@ -1,0 +1,43 @@
+{
+  "customer": {
+    "CustomerID": "WELLI",
+    "CompanyName": "Wellington Importadora"
+  },
+  "Employee": {
+    "EmployeeID": 3,
+    "LastName": "Leverling",
+    "FirstName": "Janet",
+    "Title": "Senior Sales Representative"
+  },
+  "OrderDate": "1996-07-15",
+  "RequiredDate": "1996-08-12",
+  "ShippedDate": "1996-07-17",
+  "Freight": "13.97",
+  "Shipper": {
+    "ShipperID": 2,
+    "CompanyName": "United Package",
+    "Phone": "(503) 555-3199"
+  },
+  "ShipName": "Wellington Importadora",
+  "ShipAddress": "Rua do Mercado, 12",
+  "ShipCity": "Resende",
+  "ShipRegion": "SP",
+  "ShipPostalCode": "08737-363",
+  "ShipCountry": "Brazil",
+  "products": [
+    {
+      "ProductID": 53,
+      "ProductName": "Perth Pasties",
+      "UnitPrice": 36.08,
+      "Quantity": 15,
+      "Discount": 0
+    },
+    {
+      "ProductID": 77,
+      "ProductName": "Original Frankfurter grüne Soße",
+      "UnitPrice": 13.00,
+      "Quantity": 12,
+      "Discount": 0
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "customer": {
+    "CustomerID": "HANAR",
+    "CompanyName": "Hanari Carnes"
+  },
+  "Employee": {
+    "EmployeeID": 4,
+    "LastName": "Peacock",
+    "FirstName": "Margaret",
+    "Title": "Senior Sales Representative"
+  },
+  "OrderDate": "1996-07-08",
+  "RequiredDate": "1996-08-05",
+  "ShippedDate": "1996-07-12",
+  "Freight": "65.83",
+  "Shipper": {
+    "ShipperID": 2,
+    "CompanyName": "United Package",
+    "Phone": "(503) 555-3199"
+  },
+  "ShipName": "Hanari Carnes",
+  "ShipAddress": "Rua do Paço, 67",
+  "ShipCity": "Rio de Janeiro",
+  "ShipRegion": "RJ",
+  "ShipPostalCode": "05454-876",
+  "ShipCountry": "Brazil",
+  "products": [
+    {
+      "ProductID": 41,
+      "ProductName": "Jack's New England Clam Chowder",
+      "UnitPrice": 9.65,
+      "Quantity": 10,
+      "Discount": 0
+    },
+    {
+      "ProductID": 51,
+      "ProductName": "Manjimup Dried Apples",
+      "UnitPrice": 53.00,
+      "Quantity": 35,
+      "Discount": 0.15
+    },
+    {
+      "ProductID": 65,
+      "ProductName": "Louisiana Fiery Hot Pepper Sauce",
+      "UnitPrice": 21.05,
+      "Quantity": 15,
+      "Discount": 0.15
+    }
+  ]
+}

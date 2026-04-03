@@ -1,0 +1,50 @@
+{
+  "customer": {
+    "CustomerID": "ERNSH",
+    "CompanyName": "Ernst Handel"
+  },
+  "Employee": {
+    "EmployeeID": 1,
+    "LastName": "Davolio",
+    "FirstName": "Nancy",
+    "Title": "Senior Sales Representative"
+  },
+  "OrderDate": "1996-07-17",
+  "RequiredDate": "1996-08-14",
+  "ShippedDate": "1996-07-23",
+  "Freight": "140.51",
+  "Shipper": {
+    "ShipperID": 1,
+    "CompanyName": "Speedy Express",
+    "Phone": "(503) 555-9831"
+  },
+  "ShipName": "Ernst Handel",
+  "ShipAddress": "Kirchgasse 6",
+  "ShipCity": "Graz",
+  "ShipRegion": "NULL",
+  "ShipPostalCode": "8010",
+  "ShipCountry": "Austria",
+  "products": [
+    {
+      "ProductID": 2,
+      "ProductName": "Chang",
+      "UnitPrice": 19.00,
+      "Quantity": 50,
+      "Discount": 0.2
+    },
+    {
+      "ProductID": 5,
+      "ProductName": "Chef Anton's Gumbo Mix",
+      "UnitPrice": 21.35,
+      "Quantity": 65,
+      "Discount": 0.2
+    },
+    {
+      "ProductID": 32,
+      "ProductName": "Mascarpone Fabioli",
+      "UnitPrice": 32.00,
+      "Quantity": 6,
+      "Discount": 0.2
+    }
+  ]
+}

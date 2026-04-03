@@ -1,0 +1,50 @@
+{
+  "customer": {
+    "CustomerID": "CHOPS",
+    "CompanyName": "Chop-suey Chinese"
+  },
+  "Employee": {
+    "EmployeeID": 5,
+    "LastName": "Buchanan",
+    "FirstName": "Steven",
+    "Title": "Sales Manager"
+  },
+  "OrderDate": "1996-07-11",
+  "RequiredDate": "1996-08-08",
+  "ShippedDate": "1996-07-23",
+  "Freight": "22.98",
+  "Shipper": {
+    "ShipperID": 2,
+    "CompanyName": "United Package",
+    "Phone": "(503) 555-3199"
+  },
+  "ShipName": "Chop-suey Chinese",
+  "ShipAddress": "Hauptstr. 31",
+  "ShipCity": "Bern",
+  "ShipRegion": "NULL",
+  "ShipPostalCode": "3012",
+  "ShipCountry": "Switzerland",
+  "products": [
+    {
+      "ProductID": 24,
+      "ProductName": "Guaraná Fantástica",
+      "UnitPrice": 4.50,
+      "Quantity": 15,
+      "Discount": 0.15
+    },
+    {
+      "ProductID": 55,
+      "ProductName": "Pâté chinois",
+      "UnitPrice": 26.40,
+      "Quantity": 21,
+      "Discount": 0.15
+    },
+    {
+      "ProductID": 74,
+      "ProductName": "Longlife Tofu",
+      "UnitPrice": 10.00,
+      "Quantity": 21,
+      "Discount": 0
+    }
+  ]
+}

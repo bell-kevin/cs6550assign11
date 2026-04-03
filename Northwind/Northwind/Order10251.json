@@ -1,0 +1,50 @@
+{
+  "customer": {
+    "CustomerID": "VICTE",
+    "CompanyName": "Victuailles en stock"
+  },
+  "Employee": {
+    "EmployeeID": 3,
+    "LastName": "Leverling",
+    "FirstName": "Janet",
+    "Title": "Senior Sales Representative"
+  },
+  "OrderDate": "1996-07-08",
+  "RequiredDate": "1996-08-05",
+  "ShippedDate": "1996-07-15",
+  "Freight": "41.34",
+  "Shipper": {
+    "ShipperID": 1,
+    "CompanyName": "Speedy Express",
+    "Phone": "(503) 555-9831"
+  },
+  "ShipName": "Victuailles en stock",
+  "ShipAddress": "2, rue du Commerce",
+  "ShipCity": "Lyon",
+  "ShipRegion": "NULL",
+  "ShipPostalCode": "69004",
+  "ShipCountry": "France",
+  "products": [
+    {
+      "ProductID": 22,
+      "ProductName": "Gustaf's Knäckebröd",
+      "UnitPrice": 21.00,
+      "Quantity": 6,
+      "Discount": 0.05
+    },
+    {
+      "ProductID": 57,
+      "ProductName": "Ravioli Angelo",
+      "UnitPrice": 19.50,
+      "Quantity": 15,
+      "Discount": 0.05
+    },
+    {
+      "ProductID": 65,
+      "ProductName": "Louisiana Fiery Hot Pepper Sauce",
+      "UnitPrice": 21.05,
+      "Quantity": 20,
+      "Discount": 0
+    }
+  ]
+}

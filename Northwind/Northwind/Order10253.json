@@ -1,0 +1,50 @@
+{
+  "customer": {
+    "CustomerID": "HANAR",
+    "CompanyName": "Hanari Carnes"
+  },
+  "Employee": {
+    "EmployeeID": 3,
+    "LastName": "Leverling",
+    "FirstName": "Janet",
+    "Title": "Senior Sales Representative"
+  },
+  "OrderDate": "1996-07-10",
+  "RequiredDate": "1996-07-24",
+  "ShippedDate": "1996-07-16",
+  "Freight": "58.17",
+  "Shipper": {
+    "ShipperID": 2,
+    "CompanyName": "United Package",
+    "Phone": "(503) 555-3199"
+  },
+  "ShipName": "Hanari Carnes",
+  "ShipAddress": "Rua do Paço, 67",
+  "ShipCity": "Rio de Janeiro",
+  "ShipRegion": "RJ",
+  "ShipPostalCode": "05454-876",
+  "ShipCountry": "Brazil",
+  "products": [
+    {
+      "ProductID": 31,
+      "ProductName": "Gorgonzola Telino",
+      "UnitPrice": 12.50,
+      "Quantity": 20,
+      "Discount": 0
+    },
+    {
+      "ProductID": 39,
+      "ProductName": "Chartreuse verte",
+      "UnitPrice": 18.00,
+      "Quantity": 42,
+      "Discount": 0
+    },
+    {
+      "ProductID": 49,
+      "ProductName": "Maxilaku",
+      "UnitPrice": 20.00,
+      "Quantity": 40,
+      "Discount": 0
+    }
+  ]
+}

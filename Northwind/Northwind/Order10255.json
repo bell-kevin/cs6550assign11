@@ -1,0 +1,57 @@
+{
+  "customer": {
+    "CustomerID": "RICSU",
+    "CompanyName": "Richter Supermarkt"
+  },
+  "Employee": {
+    "EmployeeID": 9,
+    "LastName": "Dodsworth",
+    "FirstName": "Anne",
+    "Title": "Sales Representative"
+  },
+  "OrderDate": "1996-07-12",
+  "RequiredDate": "1996-08-09",
+  "ShippedDate": "1996-07-15",
+  "Freight": "148.33",
+  "Shipper": {
+    "ShipperID": 3,
+    "CompanyName": "Federal Shipping",
+    "Phone": "(503) 555-9931"
+  },
+  "ShipName": "Richter Supermarkt",
+  "ShipAddress": "Starenweg 5",
+  "ShipCity": "Genève",
+  "ShipRegion": "NULL",
+  "ShipPostalCode": "1204",
+  "ShipCountry": "Switzerland",
+  "products": [
+    {
+      "ProductID": 2,
+      "ProductName": "Chang",
+      "UnitPrice": 19.00,
+      "Quantity": 20,
+      "Discount": 0
+    },
+    {
+      "ProductID": 16,
+      "ProductName": "Pavlova",
+      "UnitPrice": 17.45,
+      "Quantity": 35,
+      "Discount": 0
+    },
+    {
+      "ProductID": 36,
+      "ProductName": "Inlagd Sill",
+      "UnitPrice": 19.00,
+      "Quantity": 25,
+      "Discount": 0
+    },
+    {
+      "ProductID": 59,
+      "ProductName": "Raclette Courdavault",
+      "UnitPrice": 55.00,
+      "Quantity": 30,
+      "Discount": 0
+    }
+  ]
+}

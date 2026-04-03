@@ -1,0 +1,50 @@
+{
+  "customer": {
+    "CustomerID": "HILAA",
+    "CompanyName": "HILARION-Abastos"
+  },
+  "Employee": {
+    "EmployeeID": 4,
+    "LastName": "Peacock",
+    "FirstName": "Margaret",
+    "Title": "Senior Sales Representative"
+  },
+  "OrderDate": "1996-07-16",
+  "RequiredDate": "1996-08-13",
+  "ShippedDate": "1996-07-22",
+  "Freight": "81.91",
+  "Shipper": {
+    "ShipperID": 3,
+    "CompanyName": "Federal Shipping",
+    "Phone": "(503) 555-9931"
+  },
+  "ShipName": "HILARION-Abastos",
+  "ShipAddress": "Carrera 22 con Ave. Carlos Soublette #8-35",
+  "ShipCity": "San Cristóbal",
+  "ShipRegion": "Táchira",
+  "ShipPostalCode": "5022",
+  "ShipCountry": "Venezuela",
+  "products": [
+    {
+      "ProductID": 27,
+      "ProductName": "Schoggi Schokolade",
+      "UnitPrice": 43.90,
+      "Quantity": 25,
+      "Discount": 0
+    },
+    {
+      "ProductID": 39,
+      "ProductName": "Chartreuse verte",
+      "UnitPrice": 18.00,
+      "Quantity": 6,
+      "Discount": 0
+    },
+    {
+      "ProductID": 77,
+      "ProductName": "Original Frankfurter grüne Soße",
+      "UnitPrice": 13.00,
+      "Quantity": 15,
+      "Discount": 0
+    }
+  ]
+}
