@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{hyperref}
 \usepackage{enumitem}
@@ -8,7 +9,7 @@
 \usepackage{xcolor}
 
 \lstdefinelanguage{JavaScriptMongo}{
-  keywords={db,find,aggregate,sort,forEach,return,var,const,let,function,new,Date,ISODate,mapReduce,emit},
+  keywords={db,find,aggregate,sort,forEach,return,var,const,let,function,new,mapReduce,emit,distinct},
   sensitive=true,
   morecomment=[l]{//},
   morestring=[b]",
@@ -31,9 +32,9 @@
 \begin{document}
 \maketitle
 
-\section*{Assumptions and Collection Names}
-This solution uses the typical Northwind MongoDB collection names and relationships:
-\texttt{customers}, \texttt{orders}, \texttt{order-details}, \texttt{products}, \texttt{employees}, and \texttt{shippers}. Date fields are treated as BSON Date values.
+\section*{Data Assumption Used}
+I used the provided JSON files exactly as given. In this dataset, each order is a single document in \texttt{db.orders} with embedded subdocuments:
+\texttt{customer}, \texttt{Employee}, \texttt{Shipper}, and embedded array \texttt{products}.
 
 \section*{Question 1: Regular MongoDB Queries (50 points)}
 
@@ -44,121 +45,67 @@ db.orders.find({})
 
 \subsection*{Q1.2 List all the products ordered by the customer named 'Hanari Carnes'.}
 \begin{lstlisting}
-db.customers.findOne({ CompanyName: "Hanari Carnes" }, { CustomerID: 1, _id: 0 })
-
-// Assume returned CustomerID is "HANAR"
-db.orders.find({ CustomerID: "HANAR" }, { OrderID: 1, _id: 0 })
-
-// Suppose OrderIDs are collected into orderIds[]
-db["order-details"].find({ OrderID: { $in: orderIds } }, { ProductID: 1, _id: 0 })
-
-// Suppose ProductIDs are collected into productIds[]
-db.products.find({ ProductID: { $in: productIds } }, { ProductName: 1, _id: 0 })
+db.orders.distinct(
+  "products.ProductName",
+  { "customer.CompanyName": "Hanari Carnes" }
+).sort();
 \end{lstlisting}
 
-Single-script version using JavaScript variables in \texttt{mongosh}:
+\subsection*{Q1.3 List customer name and product name of all orders ordered on 1996-07-12 and shipped to Switzerland.}
 \begin{lstlisting}
-const cust = db.customers.findOne({ CompanyName: "Hanari Carnes" }, { CustomerID: 1, _id: 0 });
-const orderIds = db.orders.find({ CustomerID: cust.CustomerID }, { OrderID: 1, _id: 0 }).toArray()
-  .map(o => o.OrderID);
-const productIds = db["order-details"].find({ OrderID: { $in: orderIds } }, { ProductID: 1, _id: 0 }).toArray()
-  .map(od => od.ProductID);
-db.products.find(
-  { ProductID: { $in: productIds } },
-  { _id: 0, ProductID: 1, ProductName: 1 }
-).sort({ ProductName: 1 });
-\end{lstlisting}
-
-\subsection*{Q1.3 List the customer name and product name of all orders ordered on 1996-07-12 and whose ship country is Switzerland.}
-\begin{lstlisting}
-const start = ISODate("1996-07-12T00:00:00.000Z");
-const end   = ISODate("1996-07-13T00:00:00.000Z");
-
 db.orders.aggregate([
   {
     $match: {
-      OrderDate: { $gte: start, $lt: end },
+      OrderDate: "1996-07-12",
       ShipCountry: "Switzerland"
     }
   },
-  { $lookup: {
-      from: "customers",
-      localField: "CustomerID",
-      foreignField: "CustomerID",
-      as: "customer"
-  }},
-  { $unwind: "$customer" },
-  { $lookup: {
-      from: "order-details",
-      localField: "OrderID",
-      foreignField: "OrderID",
-      as: "details"
-  }},
-  { $unwind: "$details" },
-  { $lookup: {
-      from: "products",
-      localField: "details.ProductID",
-      foreignField: "ProductID",
-      as: "product"
-  }},
-  { $unwind: "$product" },
+  { $unwind: "$products" },
   {
     $project: {
       _id: 0,
       CustomerName: "$customer.CompanyName",
-      ProductName: "$product.ProductName"
+      ProductName: "$products.ProductName"
     }
   },
   { $sort: { CustomerName: 1, ProductName: 1 } }
 ]);
 \end{lstlisting}
 
-\subsection*{Q1.4 List the customer name and customer ID of all orders fulfilled by an employee whose title is Senior Sales Representative, ordered by customer ID.}
+\subsection*{Q1.4 List customer name and customer ID of all orders fulfilled by employees with title Senior Sales Representative, ordered by customer ID.}
 \begin{lstlisting}
 db.orders.aggregate([
-  { $lookup: {
-      from: "employees",
-      localField: "EmployeeID",
-      foreignField: "EmployeeID",
-      as: "employee"
-  }},
-  { $unwind: "$employee" },
-  { $match: { "employee.Title": "Senior Sales Representative" } },
-  { $lookup: {
-      from: "customers",
-      localField: "CustomerID",
-      foreignField: "CustomerID",
-      as: "customer"
-  }},
-  { $unwind: "$customer" },
+  { $match: { "Employee.Title": "Senior Sales Representative" } },
+  {
+    $group: {
+      _id: "$customer.CustomerID",
+      CustomerName: { $first: "$customer.CompanyName" }
+    }
+  },
   {
     $project: {
       _id: 0,
-      CustomerID: "$customer.CustomerID",
-      CustomerName: "$customer.CompanyName"
+      CustomerID: "$_id",
+      CustomerName: 1
     }
   },
-  { $group: { _id: "$CustomerID", CustomerName: { $first: "$CustomerName" } } },
-  { $project: { _id: 0, CustomerID: "$_id", CustomerName: 1 } },
   { $sort: { CustomerID: 1 } }
 ]);
 \end{lstlisting}
 
-\subsection*{Q1.5 List the shipper company name and total orders handled by each shipper.}
+\subsection*{Q1.5 List shipper company name and total orders handled by each shipper.}
 \begin{lstlisting}
 db.orders.aggregate([
-  { $group: { _id: "$ShipVia", TotalOrders: { $sum: 1 } } },
-  { $lookup: {
-      from: "shippers",
-      localField: "_id",
-      foreignField: "ShipperID",
-      as: "shipper"
-  }},
-  { $unwind: "$shipper" },
+  {
+    $group: {
+      _id: "$Shipper.CompanyName",
+      TotalOrders: { $sum: 1 }
+    }
+  },
   {
     $project: {
       _id: 0,
-      ShipperCompanyName: "$shipper.CompanyName",
+      ShipperCompanyName: "$_id",
       TotalOrders: 1
     }
   },
@@ -168,93 +115,90 @@ db.orders.aggregate([
 
 \section*{Question 2: Aggregation Pipeline Queries (25 points)}
 
-\subsection*{Q2.1 Find the company name and customer id of all customers who ordered products named ``Manjimup Dried Apples'' or ``Chang'', ordered by company name ascending.}
+\subsection*{Q2.1 Find company name and customer ID of customers who ordered "Manjimup Dried Apples" or "Chang", ordered by company name ascending.}
 \begin{lstlisting}
 db.orders.aggregate([
-  { $lookup: {
-      from: "order-details",
-      localField: "OrderID",
-      foreignField: "OrderID",
-      as: "details"
-  }},
-  { $unwind: "$details" },
-  { $lookup: {
-      from: "products",
-      localField: "details.ProductID",
-      foreignField: "ProductID",
-      as: "product"
-  }},
-  { $unwind: "$product" },
-  { $match: { "product.ProductName": { $in: ["Manjimup Dried Apples", "Chang"] } } },
-  { $lookup: {
-      from: "customers",
-      localField: "CustomerID",
-      foreignField: "CustomerID",
-      as: "customer"
-  }},
-  { $unwind: "$customer" },
+  { $unwind: "$products" },
+  {
+    $match: {
+      "products.ProductName": {
+        $in: ["Manjimup Dried Apples", "Chang"]
+      }
+    }
+  },
   {
     $group: {
       _id: "$customer.CustomerID",
       CompanyName: { $first: "$customer.CompanyName" }
     }
   },
-  { $project: { _id: 0, CustomerID: "$_id", CompanyName: 1 } },
+  {
+    $project: {
+      _id: 0,
+      CustomerID: "$_id",
+      CompanyName: 1
+    }
+  },
   { $sort: { CompanyName: 1 } }
 ]);
 \end{lstlisting}
 
-\subsection*{Q2.2 Find the total number of orders by each ship country.}
+\subsection*{Q2.2 Find total number of orders by each ship country.}
 \begin{lstlisting}
 db.orders.aggregate([
-  { $group: { _id: "$ShipCountry", TotalOrders: { $sum: 1 } } },
-  { $project: { _id: 0, ShipCountry: "$_id", TotalOrders: 1 } },
+  {
+    $group: {
+      _id: "$ShipCountry",
+      TotalOrders: { $sum: 1 }
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      ShipCountry: "$_id",
+      TotalOrders: 1
+    }
+  },
   { $sort: { TotalOrders: -1, ShipCountry: 1 } }
 ]);
 \end{lstlisting}
 
 \section*{Question 3: Logical Map-Reduce Steps for Question 2 (25 points)}
 
-\subsection*{Q3.1 Map-Reduce for Q2.1}
-\textbf{Goal:} Get unique customers (CustomerID, CompanyName) who ordered either ``Manjimup Dried Apples'' or ``Chang''.
+\subsection*{Q3.1 Logical map-reduce for Q2.1}
+\textbf{Goal:} unique \texttt{(CustomerID, CompanyName)} for customers who ordered products \texttt{Manjimup Dried Apples} or \texttt{Chang}.
 
 \begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=*]
-  \item \textbf{Map phase input:} documents that connect orders to order details and products (via pre-join logic in app code or staged collection).
-  \item \textbf{Map logic:}
-  For each joined record, if \texttt{ProductName} is in \{\texttt{"Manjimup Dried Apples"}, \texttt{"Chang"}\}, emit:
-  \begin{lstlisting}
-emit(CustomerID, { CompanyName: CompanyName, matched: 1 });
-  \end{lstlisting}
-  \item \textbf{Reduce logic:}
-  For each \texttt{CustomerID}, merge values and keep one \texttt{CompanyName}:
-  \begin{lstlisting}
+  \item \textbf{Map input:} each order document; iterate through \texttt{products} array.
+  \item \textbf{Map logic:} if \texttt{product.ProductName} is either target value, emit:
+\begin{lstlisting}
+emit(customer.CustomerID, { CompanyName: customer.CompanyName, hit: 1 });
+\end{lstlisting}
+  \item \textbf{Reduce logic:} merge values by customer key and keep one company name:
+\begin{lstlisting}
 function reduce(customerId, values) {
-  return { CompanyName: values[0].CompanyName, matched: 1 };
+  return { CompanyName: values[0].CompanyName, hit: 1 };
 }
-  \end{lstlisting}
-  \item \textbf{Finalize/output:}
-  Project to \texttt{CustomerID, CompanyName}, remove duplicates (already reduced by key), then sort by \texttt{CompanyName} ascending.
+\end{lstlisting}
+  \item \textbf{Finalize/output:} convert key/value into output fields \texttt{CustomerID, CompanyName} and sort by \texttt{CompanyName} ascending.
 \end{enumerate}
 
-\subsection*{Q3.2 Map-Reduce for Q2.2}
-\textbf{Goal:} Count orders per ship country.
+\subsection*{Q3.2 Logical map-reduce for Q2.2}
+\textbf{Goal:} total order count per \texttt{ShipCountry}.
 
 \begin{enumerate}[label=\textbf{Step \arabic*:}, leftmargin=*]
-  \item \textbf{Map phase input:} each order document.
-  \item \textbf{Map logic:}
-  Emit one count per order:
-  \begin{lstlisting}
+  \item \textbf{Map input:} each order document.
+  \item \textbf{Map logic:} emit one count for the order's ship country:
+\begin{lstlisting}
 emit(ShipCountry, 1);
-  \end{lstlisting}
-  \item \textbf{Reduce logic:}
-  Sum counts for each country:
-  \begin{lstlisting}
+\end{lstlisting}
+  \item \textbf{Reduce logic:} sum all counts per country key:
+\begin{lstlisting}
 function reduce(shipCountry, values) {
   return Array.sum(values);
 }
-  \end{lstlisting}
-  \item \textbf{Finalize/output:}
-  Return documents like \texttt{\{ ShipCountry, TotalOrders \}} and optionally sort by total descending.
+\end{lstlisting}
+  \item \textbf{Finalize/output:} format as \texttt{\{ShipCountry, TotalOrders\}}; optionally sort by \texttt{TotalOrders} descending.
 \end{enumerate}
 
 \end{document}
